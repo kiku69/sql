@@ -1,0 +1,14 @@
+SELECT   c.username,
+         c.first_name,
+         c.last_name,
+         ROUND(SUM(b.price), 2) AS 'Total spent (€)'
+FROM     d124553_bookstore.orders o
+JOIN     d124553_bookstore.clients c ON o.client_id = c.id
+JOIN     d124553_bookstore.books b   ON o.book_id  = b.id
+WHERE    o.status = 'sent'
+  AND    YEAR(o.order_date) = (
+           SELECT MAX(YEAR(order_date))
+           FROM d124553_bookstore.orders
+         )
+GROUP BY c.id, c.username, c.first_name, c.last_name
+ORDER BY SUM(b.price) DESC;

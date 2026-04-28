@@ -1,0 +1,9 @@
+SELECT   title, price, type
+FROM     d124553_bookstore.books
+WHERE    type = 'used'
+  AND    price > (
+           SELECT AVG(price)
+           FROM d124553_bookstore.books
+           WHERE type = 'new'
+         )
+ORDER BY price ASC;

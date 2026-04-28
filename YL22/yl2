@@ -1,0 +1,4 @@
+SELECT MIN(price)            AS 'Cheapest (€)',
+       MAX(price)            AS 'Most expensive (€)',
+       ROUND(AVG(price), 2) AS 'Average price (€)'
+FROM   d124553_bookstore.books;

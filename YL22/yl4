@@ -1,0 +1,10 @@
+SELECT   CASE type
+           WHEN 'new'   THEN 'New'
+           WHEN 'used'  THEN 'Used'
+           WHEN 'ebook' THEN 'E-book'
+           ELSE type
+         END                      AS 'Type',
+         ROUND(AVG(price), 2)  AS 'Average price',
+         COUNT(*)                AS 'Count'
+FROM     d124553_bookstore.books
+GROUP BY type;

@@ -1,0 +1,8 @@
+SELECT   YEAR(o.order_date)        AS 'Year',
+         COUNT(o.id)              AS 'Number of orders',
+         ROUND(SUM(b.price), 2)  AS 'Total sales (€)'
+FROM     d124553_bookstore.orders o
+LEFT JOIN d124553_bookstore.books b ON o.book_id = b.id
+WHERE    o.status = 'sent'
+GROUP BY YEAR(o.order_date)
+ORDER BY YEAR(o.order_date);

@@ -1,0 +1,13 @@
+-- Test:
+SELECT * FROM d124553_bookstore.authors
+WHERE  id NOT IN (
+  SELECT DISTINCT author_id
+  FROM d124553_bookstore.book_authors
+);
+
+-- delete:
+DELETE FROM d124553_bookstore.authors
+WHERE       id NOT IN (
+  SELECT DISTINCT author_id
+  FROM d124553_bookstore.book_authors
+);

@@ -1,0 +1,2 @@
+DELETE FROM d124553_bookstore.orders
+WHERE       id = 2300;

@@ -1,0 +1,5 @@
+SELECT title, release_date, price, type
+FROM   d124553_bookstore.books
+WHERE  release_date < '1970'
+  AND  price < 20
+  AND  type = 'used';

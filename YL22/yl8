@@ -1,0 +1,5 @@
+SELECT   language,
+         COUNT(*) AS 'Number of books'
+FROM     d124553_bookstore.books
+GROUP BY language
+ORDER BY COUNT(*) DESC;

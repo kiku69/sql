@@ -1,0 +1,15 @@
+SELECT *
+FROM   d124553_bookstore.books
+WHERE  price > (
+  SELECT AVG(b.price)
+  FROM   d124553_bookstore.books b
+  JOIN   d124553_bookstore.book_authors ba ON b.id = ba.book_id
+  WHERE  ba.author_id = (
+    SELECT   ba2.author_id
+    FROM     d124553_bookstore.orders o
+    JOIN     d124553_bookstore.book_authors ba2 ON o.book_id = ba2.book_id
+    GROUP BY ba2.author_id
+    ORDER BY COUNT(*) DESC
+    LIMIT    1
+  )
+);

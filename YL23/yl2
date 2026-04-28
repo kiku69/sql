@@ -1,0 +1,3 @@
+UPDATE d124553_bookstore.books
+SET    language = 'Estonian'
+WHERE  id = 1;

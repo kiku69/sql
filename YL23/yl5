@@ -1,0 +1,8 @@
+INSERT INTO d124553_bookstore.orders (book_id, client_id, order_date, status, delivery_address)
+VALUES (
+  (SELECT id FROM d124553_bookstore.books   WHERE title    = 'Vendetta' LIMIT 1),
+  (SELECT id FROM d124553_bookstore.clients WHERE username = 'mcage1o'  LIMIT 1),
+  NOW(),
+  'ordered',
+  '123 Main Street'
+);

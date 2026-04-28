@@ -1,0 +1,12 @@
+SELECT   b.title,
+         COUNT(o.id) AS 'Units sold'
+FROM     d124553_bookstore.orders o
+JOIN     d124553_bookstore.books b ON o.book_id = b.id
+WHERE    o.status = 'sent'
+  AND    YEAR(o.order_date) = (
+           SELECT MAX(YEAR(order_date))
+           FROM d124553_bookstore.orders
+         )
+GROUP BY b.id, b.title
+ORDER BY COUNT(o.id) DESC
+LIMIT    10;

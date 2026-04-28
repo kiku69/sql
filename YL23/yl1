@@ -1,0 +1,2 @@
+INSERT INTO d124553_bookstore.clients (username, first_name, last_name, email, password, address)
+VALUES ('kiku', 'Kristofer', 'Mere', 'kristofer.mere@ametikool.ee', '123', '456');

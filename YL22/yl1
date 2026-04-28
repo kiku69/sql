@@ -1,0 +1,2 @@
+SELECT ROUND(SUM(price * stock_saldo), 2) AS 'Total inventory value (€)'
+FROM   d124553_bookstore.books;
